@@ -1,0 +1,11 @@
+experiment_id: gpd-baseline-001
+dataset_version: TO_BE_RECORDED
+dataset_sha256_or_manifest: TO_BE_RECORDED
+model: yolov8n.pt
+image_size: 640
+batch_size: 8
+epochs: 50
+seed: 42
+hardware: TO_BE_RECORDED
+validation_split: valid
+test_split: test

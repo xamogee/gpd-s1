@@ -1,0 +1,9 @@
+flowchart TD
+    A[RGB camera] --> C[Vision transformer]
+    B[LiDAR sensor] --> D[3D point cloud]
+    C --> E[Object region or state]
+    D --> F[Spatial measurements]
+    E --> G[Coordinate alignment]
+    F --> G
+    G --> H[Object position and state]
+    H --> I[Robot decision-making]

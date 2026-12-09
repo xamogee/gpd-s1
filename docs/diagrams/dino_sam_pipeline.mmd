@@ -1,0 +1,12 @@
+flowchart TD
+    A[Reference game piece image] --> C[DINO feature extraction]
+    B[Target camera image] --> D[DINO patch feature extraction]
+    C --> E[Feature similarity comparison]
+    D --> E
+    E --> F[Similarity heatmap]
+    F --> G[Highest-scoring region]
+    G --> H[SAM point prompt]
+    B --> H
+    H --> I[Segmentation mask]
+    I --> J[Bounding box and center coordinates]
+    J --> K[Annotated output image]

@@ -1,0 +1,13 @@
+experiment_id: gpd-context-challenge-001
+checkpoint: runs/gpd/baseline_001/weights/best.pt
+checkpoint_sha256: TO_BE_RECORDED
+model_family: illustrative_yolov8n
+image_size: 640
+confidence_threshold: 0.25  # replace with validated operating point
+nms_iou: 0.50
+matching_iou: 0.50
+test_groups:
+  - field_positive
+  - nonfield_positive
+  - field_negative
+  - nonfield_negative

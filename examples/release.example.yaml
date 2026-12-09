@@ -1,0 +1,12 @@
+release: gpd-candidate-001
+checkpoint: runs/gpd/baseline_001/weights/best.pt
+checkpoint_sha256: TO_BE_RECORDED
+dataset_version: TO_BE_RECORDED
+input_size: 640
+color_order: RGB
+output_coordinates: original_image_xyxy
+class_map:
+  0: game_piece
+confidence_threshold: TO_BE_VALIDATED
+nms_iou: TO_BE_VALIDATED
+status: candidate_not_yet_validated_for_robot

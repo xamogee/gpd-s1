@@ -1,0 +1,5 @@
+filename,group,pair_id
+field_001.jpg,field_positive,pair_001
+nonfield_001.jpg,nonfield_positive,pair_001
+field_empty_001.jpg,field_negative,
+nonfield_empty_001.jpg,nonfield_negative,

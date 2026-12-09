@@ -1,0 +1,8 @@
+flowchart TD
+    A[RGB camera image] --> B[Shared backbone]
+    B --> C[Multiscale features / neck]
+    C --> D[Classification branch]
+    C --> E[Bounding-box regression branch]
+    D --> F[Decode scores and boxes]
+    E --> F
+    F --> G[Filter / non-max suppression]

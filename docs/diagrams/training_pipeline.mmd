@@ -1,0 +1,13 @@
+flowchart TD
+    A[Collect game piece images] --> B[Upload dataset]
+    B --> C[Annotate game pieces]
+    C --> D[Review annotation quality]
+    D --> E[Training / validation / test split]
+    E --> F[Preprocessing and augmentation]
+    F --> G[Train object detection model]
+    G --> H[Evaluate model]
+    H --> I{Meets requirements?}
+    I -->|No| J[Analyze errors and improve dataset]
+    J --> B
+    I -->|Yes| K[Export trained model]
+    K --> L[Deploy on robot coprocessor]
