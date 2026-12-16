@@ -6,9 +6,17 @@ All coordinates must describe the same upright, undistorted image.
 
 from dataclasses import asdict, dataclass
 from itertools import combinations
+import json
 import math
+from pathlib import Path
 
 import numpy as np
+from PIL import Image, ImageOps
+
+
+_EXIF_SUB_IFD = 0x8769
+_EXIF_FOCAL_LENGTH_35MM = 41989
+_FULL_FRAME_DIAG_MM = math.hypot(36.0, 24.0)
 
 
 @dataclass(frozen=True)
@@ -28,6 +36,61 @@ class Camera:
             raise ValueError("Camera parameters must be finite")
         if self.fx <= 0 or self.fy <= 0:
             raise ValueError("Camera focal lengths must be positive")
+
+    @classmethod
+    def from_json(cls, path):
+        data = json.loads(Path(path).read_text())
+        return cls(
+            width=int(data["width"]),
+            height=int(data["height"]),
+            fx=float(data["fx"]),
+            fy=float(data["fy"]),
+            cx=float(data["cx"]),
+            cy=float(data["cy"]),
+            source=str(data.get("source", "calibration")),
+        )
+
+    @classmethod
+    def from_exif(cls, image_path):
+        """Estimate approximate pinhole intrinsics from EXIF 35mm-equivalent focal length.
+
+        Returns None when FocalLengthIn35mmFilm is absent or invalid.
+        Prefer calibrated intrinsics (Camera.from_json) whenever available.
+        """
+        with Image.open(image_path) as raw:
+            exif = raw.getexif()
+            sub_ifd = exif.get_ifd(_EXIF_SUB_IFD) if exif else {}
+            f35 = sub_ifd.get(_EXIF_FOCAL_LENGTH_35MM) if sub_ifd else None
+            upright = ImageOps.exif_transpose(raw)
+            width, height = upright.size
+        if f35 is None:
+            return None
+        f35_val = float(f35)
+        if not math.isfinite(f35_val) or f35_val <= 0:
+            return None
+        focal_px = math.hypot(width, height) * (f35_val / _FULL_FRAME_DIAG_MM)
+        return cls(
+            width=width,
+            height=height,
+            fx=focal_px,
+            fy=focal_px,
+            cx=width / 2.0,
+            cy=height / 2.0,
+            source="exif_35mm_equiv",
+        )
+
+
+def detections_from_prediction(record):
+    """Normalize a saved predictions.json entry to MetricScaleHead detection dicts."""
+    if isinstance(record, list):
+        return record
+    boxes = record.get("boxes_xyxy", record.get("boxes", []))
+    scores = record.get("scores", [])
+    classes = record.get("classes", [])
+    return [
+        {"xyxy": box, "confidence": float(score), "class_id": int(cls_id)}
+        for box, score, cls_id in zip(boxes, scores, classes)
+    ]
 
 
 def sphere_center(box, camera, diameter_m):

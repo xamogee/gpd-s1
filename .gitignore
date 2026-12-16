@@ -1,0 +1,7 @@
+/data/
+/dataset/
+/outputs/
+/.venv-detector/
+__pycache__/
+*.py[cod]
+.DS_Store
